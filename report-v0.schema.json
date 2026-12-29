@@ -1,0 +1,407 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "arwen:report/v0",
+  "title": "ARWEN counts-only report v0",
+  "type": "object",
+  "required": [
+    "format",
+    "setup",
+    "cost",
+    "waste",
+    "work",
+    "fixes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "arwen.report/v0"
+    },
+    "setup": {
+      "type": "object",
+      "required": [
+        "arwen",
+        "system",
+        "node",
+        "agents",
+        "models",
+        "written"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "arwen": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^\\d{1,4}\\.\\d{1,4}\\.\\d{1,4}(?:-[a-z]{1,10}\\.\\d{1,4})?$"
+        },
+        "system": {
+          "enum": [
+            "windows",
+            "macos",
+            "linux",
+            "other"
+          ]
+        },
+        "node": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 999
+        },
+        "agents": {
+          "type": "array",
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "required": [
+              "agent",
+              "versions"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "agent": {
+                "enum": [
+                  "claude-code",
+                  "codex"
+                ]
+              },
+              "versions": {
+                "type": "array",
+                "maxItems": 20,
+                "items": {
+                  "type": "string",
+                  "pattern": "^\\d{1,4}\\.\\d{1,4}\\.\\d{1,4}(?:-(?:alpha|beta)\\.\\d{1,4}(?:\\.\\d{1,4})?)?$"
+                }
+              }
+            }
+          }
+        },
+        "models": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "string",
+            "pattern": "^(?:claude-[a-z]{3,8}|gpt)-\\d{1,2}(?:[.-]\\d{1,2})?(?:-[a-z]{3,8})?$"
+          }
+        },
+        "written": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      }
+    },
+    "cost": {
+      "type": "object",
+      "required": [
+        "days",
+        "sessions",
+        "currency",
+        "total",
+        "priceDate",
+        "unpricedShare",
+        "efforts"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3650
+        },
+        "sessions": {
+          "type": "object",
+          "required": [
+            "read",
+            "skipped",
+            "incomplete"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "read": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "skipped": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "incomplete": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "currency": {
+          "const": "USD"
+        },
+        "total": {
+          "type": "number",
+          "minimum": 0
+        },
+        "priceDate": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "unpricedShare": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "efforts": {
+          "type": "array",
+          "maxItems": 30,
+          "items": {
+            "type": "object",
+            "required": [
+              "model",
+              "effort",
+              "amount",
+              "count"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "model": {
+                "type": "string",
+                "pattern": "^(?:claude-[a-z]{3,8}|gpt)-\\d{1,2}(?:[.-]\\d{1,2})?(?:-[a-z]{3,8})?$"
+              },
+              "effort": {
+                "enum": [
+                  "none",
+                  "minimal",
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max",
+                  "ultra",
+                  "persistent",
+                  null
+                ]
+              },
+              "amount": {
+                "type": "number",
+                "minimum": 0
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "waste": {
+      "type": "object",
+      "required": [
+        "causes",
+        "longConversations",
+        "startInput",
+        "workflow"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "causes": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": [
+              "cause",
+              "amount",
+              "count"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "cause": {
+                "enum": [
+                  "cache-rebuild",
+                  "repeated-wait",
+                  "oversized-output",
+                  "duplicate-instructions"
+                ]
+              },
+              "amount": {
+                "type": "number",
+                "minimum": 0
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "longConversations": {
+          "type": "array",
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "size",
+              "amount",
+              "count"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "size": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "amount": {
+                "type": "number",
+                "minimum": 0
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "startInput": {
+          "type": "number",
+          "minimum": 0
+        },
+        "workflow": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "work": {
+      "type": "object",
+      "required": [
+        "items",
+        "finished",
+        "reworkShare",
+        "scored",
+        "hitRate",
+        "rangeWidth"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "object",
+          "required": [
+            "count",
+            "median",
+            "p90"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "median": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "p90": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            }
+          }
+        },
+        "finished": {
+          "type": "object",
+          "required": [
+            "count",
+            "median",
+            "p90"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "median": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "p90": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            }
+          }
+        },
+        "reworkShare": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "scored": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hitRate": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "rangeWidth": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "fixes": {
+      "anyOf": [
+        {
+          "type": "object",
+          "required": [
+            "waitingLine",
+            "cacheLifetime",
+            "hookFailures"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "waitingLine": {
+              "type": "boolean"
+            },
+            "cacheLifetime": {
+              "enum": [
+                "5m",
+                "1h",
+                null
+              ]
+            },
+            "hookFailures": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

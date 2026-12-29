@@ -1,0 +1,116 @@
+{
+  "format": "arwen.report/v0",
+  "setup": {
+    "arwen": "0.1.0",
+    "system": "linux",
+    "node": 24,
+    "agents": [
+      {
+        "agent": "claude-code",
+        "versions": ["2.1.345", "2.1.346"]
+      },
+      {
+        "agent": "codex",
+        "versions": ["0.180.0"]
+      }
+    ],
+    "models": ["claude-opus-5-6", "gpt-6.2-sol"],
+    "written": "2026-12-24"
+  },
+  "cost": {
+    "days": 30,
+    "sessions": {
+      "read": 42,
+      "skipped": 1,
+      "incomplete": 2
+    },
+    "currency": "USD",
+    "total": 180.25,
+    "priceDate": "2026-12-23",
+    "unpricedShare": 0.0125,
+    "efforts": [
+      {
+        "model": "claude-opus-5-6",
+        "effort": "high",
+        "amount": 121.4,
+        "count": 640
+      },
+      {
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "amount": 50.35,
+        "count": 410
+      },
+      {
+        "model": "claude-opus-5-6",
+        "effort": null,
+        "amount": 8.5,
+        "count": 0
+      }
+    ]
+  },
+  "waste": {
+    "causes": [
+      {
+        "cause": "cache-rebuild",
+        "amount": 9.4,
+        "count": 12
+      },
+      {
+        "cause": "repeated-wait",
+        "amount": 6.15,
+        "count": 88
+      },
+      {
+        "cause": "oversized-output",
+        "amount": 2.3,
+        "count": 31
+      },
+      {
+        "cause": "duplicate-instructions",
+        "amount": 0,
+        "count": 0
+      }
+    ],
+    "longConversations": [
+      {
+        "size": 100000,
+        "amount": 38.1,
+        "count": 9
+      },
+      {
+        "size": 200000,
+        "amount": 21.75,
+        "count": 4
+      },
+      {
+        "size": 300000,
+        "amount": 8.6,
+        "count": 2
+      }
+    ],
+    "startInput": 24.9,
+    "workflow": 1.2
+  },
+  "work": {
+    "items": {
+      "count": 14,
+      "median": 8.2,
+      "p90": 31.5
+    },
+    "finished": {
+      "count": 8,
+      "median": null,
+      "p90": null
+    },
+    "reworkShare": 0.12,
+    "scored": 0,
+    "hitRate": null,
+    "rangeWidth": null
+  },
+  "fixes": {
+    "waitingLine": true,
+    "cacheLifetime": "1h",
+    "hookFailures": 0
+  }
+}

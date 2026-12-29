@@ -1,0 +1,74 @@
+ARWEN FREE USE LICENSE, BETA VERSION
+
+Copyright (c) 2026 Stellaria Games LLC ("we"). All rights reserved.
+
+"ARWEN" means the ARWEN command-line program, the ARWEN report sender, and the
+files that come with them. "You" means the person using ARWEN and, when you use
+it for an organization, that organization. By using ARWEN you accept this
+license. If you do not accept it, do not use ARWEN.
+
+1. WHAT YOU MAY DO
+   You may use ARWEN free of charge, for private or business purposes, including
+   at work and on work for your clients. You may make the copies you need for
+   that use and for backup. This permission is not exclusive, and you may not
+   pass it on, except as section 2 allows.
+
+2. FILES THAT ARWEN INSTALLS IN YOUR REPOSITORIES
+   You may keep, change and share the files that ARWEN writes into your
+   repositories, as part of those repositories. You may not offer those files as
+   a separate product, or take ARWEN's program out of them for any use that
+   section 4 forbids.
+
+3. WHAT IS YOURS
+   Your code, your documents and everything you build with ARWEN are yours. We
+   claim no right in them.
+
+4. WHAT YOU MAY NOT DO
+   Unless we agree in writing, you may not:
+   a. sell, rent, sublicense or charge for ARWEN;
+   b. publish ARWEN or give copies of it to others outside your organization,
+      except as section 2 allows;
+   c. change ARWEN, or make or share a fork or other work based on it, except as
+      section 2 allows;
+   d. use ARWEN, its code or its texts to build a product or service that
+      competes with it; or
+   e. remove or hide its copyright and license notices.
+   These limits do not apply where the law gives you a right that a contract
+   cannot take away.
+
+5. THIRD-PARTY PARTS
+   ARWEN includes open-source libraries. They stay under their own licenses,
+   listed in THIRD_PARTY_NOTICES.md, and nothing here limits your rights under
+   those licenses.
+
+6. BETA
+   This is test software. It can have errors, change, or stop being offered at
+   any time. Its cost figures are estimates and not a bill, a quote or a promise
+   of savings.
+
+7. FEEDBACK
+   If you send us ideas or problem reports, we may use them freely and without
+   payment. This does not cover your code or your confidential information.
+
+8. NO WARRANTY
+   To the extent the law allows, ARWEN is provided "AS IS" and without warranty
+   of any kind, express or implied, including merchantability, fitness for a
+   particular purpose and non-infringement.
+
+9. LIMIT OF LIABILITY
+   To the extent the law allows, we are not liable for any indirect or
+   consequential loss, or for lost data, profit or business, arising from ARWEN.
+   Our total liability is limited to 50 US dollars.
+
+10. ENDING
+    This license ends if you break it and do not put that right within 30 days
+    after we tell you. You must then stop using ARWEN and delete your copies.
+    Sections 3 and 5 to 11 continue, and you may keep the files that section 2
+    covers in your repositories.
+
+11. LAW
+    The law of the State of Texas, United States, applies, and its courts decide
+    any dispute, unless the law where you live gives you other rights that
+    cannot be waived.
+
+Contact: andre.vasquez@stellariagames.com
