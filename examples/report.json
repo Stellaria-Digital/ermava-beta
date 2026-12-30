@@ -1,20 +1,28 @@
 {
-  "format": "arwen.report/v0",
+  "format": "ermava.report/v0",
   "setup": {
-    "arwen": "0.1.0",
+    "ermava": "0.1.0",
     "system": "linux",
     "node": 24,
     "agents": [
       {
         "agent": "claude-code",
-        "versions": ["2.1.345", "2.1.346"]
+        "versions": [
+          "2.1.345",
+          "2.1.346"
+        ]
       },
       {
         "agent": "codex",
-        "versions": ["0.180.0"]
+        "versions": [
+          "0.180.0"
+        ]
       }
     ],
-    "models": ["claude-opus-5-6", "gpt-6.2-sol"],
+    "models": [
+      "claude-opus-5-6",
+      "gpt-6.2-sol"
+    ],
     "written": "2026-12-24"
   },
   "cost": {
@@ -57,9 +65,14 @@
         "count": 12
       },
       {
-        "cause": "repeated-wait",
-        "amount": 6.15,
-        "count": 88
+        "cause": "model-change",
+        "amount": 3.2,
+        "count": 5
+      },
+      {
+        "cause": "effort-change",
+        "amount": 0,
+        "count": 0
       },
       {
         "cause": "oversized-output",
@@ -70,8 +83,28 @@
         "cause": "duplicate-instructions",
         "amount": 0,
         "count": 0
+      },
+      {
+        "cause": "repeated-content",
+        "amount": 0.4,
+        "count": 7
+      },
+      {
+        "cause": "repeated-wait",
+        "amount": 6.15,
+        "count": 88
       }
     ],
+    "largeResults": {
+      "files": {
+        "amount": 14.2,
+        "count": 96
+      },
+      "other": {
+        "amount": 11.05,
+        "count": 61
+      }
+    },
     "longConversations": [
       {
         "size": 100000,

@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "arwen:report/v0",
-  "title": "ARWEN counts-only report v0",
+  "$id": "ermava:report/v0",
+  "title": "Ermava counts-only report v0",
   "type": "object",
   "required": [
     "format",
@@ -14,12 +14,12 @@
   "additionalProperties": false,
   "properties": {
     "format": {
-      "const": "arwen.report/v0"
+      "const": "ermava.report/v0"
     },
     "setup": {
       "type": "object",
       "required": [
-        "arwen",
+        "ermava",
         "system",
         "node",
         "agents",
@@ -28,7 +28,7 @@
       ],
       "additionalProperties": false,
       "properties": {
-        "arwen": {
+        "ermava": {
           "type": [
             "string",
             "null"
@@ -198,6 +198,7 @@
       "type": "object",
       "required": [
         "causes",
+        "largeResults",
         "longConversations",
         "startInput",
         "workflow"
@@ -206,7 +207,7 @@
       "properties": {
         "causes": {
           "type": "array",
-          "maxItems": 4,
+          "maxItems": 7,
           "items": {
             "type": "object",
             "required": [
@@ -219,9 +220,12 @@
               "cause": {
                 "enum": [
                   "cache-rebuild",
-                  "repeated-wait",
+                  "model-change",
+                  "effort-change",
                   "oversized-output",
-                  "duplicate-instructions"
+                  "duplicate-instructions",
+                  "repeated-content",
+                  "repeated-wait"
                 ]
               },
               "amount": {
@@ -231,6 +235,52 @@
               "count": {
                 "type": "integer",
                 "minimum": 0
+              }
+            }
+          }
+        },
+        "largeResults": {
+          "type": "object",
+          "required": [
+            "files",
+            "other"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "files": {
+              "type": "object",
+              "required": [
+                "amount",
+                "count"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "amount": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            },
+            "other": {
+              "type": "object",
+              "required": [
+                "amount",
+                "count"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "amount": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 0
+                }
               }
             }
           }
