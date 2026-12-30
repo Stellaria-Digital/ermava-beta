@@ -8,13 +8,15 @@ The figures use standard list prices in US dollars. Your subscription or actual 
 
 ## 1. Get ready
 
-1. Save `ermava-cli-0.1.0-beta.2.tgz`, the file you received, in your Downloads folder. Leave it packed. This guide covers that file, which you run directly with npm.
+1. Download [ermava-cli-0.1.0-beta.2.tgz](https://github.com/Stellaria-Digital/ermava-beta/releases/download/v0.1.0-beta.2/ermava-cli-0.1.0-beta.2.tgz) from this repository’s GitHub Releases and save it in your Downloads folder. Leave it packed.
 2. Open PowerShell on Windows or Terminal on macOS or Linux. Run `node --version`. If the command is missing or the number is below `v22`, install Node.js 22 or newer, which includes npm, then reopen your terminal. [Download Node.js](https://nodejs.org/en/download)
-3. Open your project folder in the terminal. Pick a Git project where you used Claude Code or Codex in the past 30 days. If your terminal is in another folder, type `cd` followed by the project's full path in quotes.
+3. Pick one of your own Git projects where you used Claude Code or Codex in the past 30 days. In your terminal, type `cd "path to your project folder"`, replacing the text inside the quotes with the full path to the top-level folder of that project. Press Enter.
 
 The beta package has been exercised on Windows and Ubuntu under WSL2. The macOS steps are best effort and have yet to be tested. [Beta license](LICENSE)
 
-## 2. Create your report
+## 2. Run Ermava from your project folder
+
+Run the command for your operating system in the same terminal, while it’s open in your project folder. Ermava uses that folder to decide which project to report on.
 
 **Windows (PowerShell)**
 
