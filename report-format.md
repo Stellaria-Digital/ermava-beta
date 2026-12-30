@@ -1,8 +1,8 @@
 # Counts-only report, `ermava.report/v0`
 
-`ermava doctor --report <file>` writes this file. It holds amounts, counts, days, versions and names from fixed lists, so that a developer can read it and choose to send it. Ermava itself sends nothing. Validate a file with [report-v0.schema.json](report-v0.schema.json), and see an [example](examples/report.json).
+`ermava doctor --report <file>` in `0.1.0-beta.2` writes this file. It holds amounts, counts, dates, versions and values from fixed lists. Share it by email if you choose. [Tester guide](README.md) · [JSON schema](report-v0.schema.json) · [Example report](examples/report.json)
 
-This is a beta format, and it is not one of the supported v1 contracts. A later version can change any of it under a new `format` value. Until the first beta, `0.1.0-beta.1`, the format changed under this one: a report that an earlier build wrote has no `cost.efforts` or `waste.largeResults` and is refused. Write it again.
+If an older build wrote a report without `cost.efforts` or `waste.largeResults`, create a fresh report with the beta.2 package.
 
 ## Rules
 

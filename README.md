@@ -1,86 +1,48 @@
-# Ermava beta: guide for testers
+# Ermava beta
 
-Ermava reads the session files that Claude Code and Codex already keep on your computer. It reports what your AI work in one repository cost, by model and effort level, and what of it looks avoidable. This beta tests whether those figures are useful to you.
+Ermava is a local tool that helps you see what AI coding work costs in a project and where some of that cost might be avoidable. It reads the session files Claude Code and Codex already keep on your computer. The report covers the last 30 days and breaks down estimated costs by model and, when recorded, effort level.
 
-**It does not promise a saving.** The figures are estimates at standard list prices. Fast mode costs more, and Ermava does not detect it. If you pay a flat subscription, they are not your bill.
+This friends-only beta is for collecting reports. We want to find out whether the figures match what you see in your own projects, which parts are useful, and where the estimates are off.
 
-By using Ermava you accept its [license](LICENSE). The [privacy page](privacy.md) says what it reads and keeps.
+The figures use standard list prices in US dollars. Your subscription or actual bill may differ. Ermava can’t detect fast mode, and the estimate leaves out usage it can’t price.
 
-## You need
+## 1. Get ready
 
-- Windows or Linux. macOS may work and is not tested.
-- Node.js 22 or later (`node --version`).
-- A Git repository that you worked on with Claude Code or Codex in the last 30 days.
-- The file `ermava-cli-0.1.0-beta.2.tgz` that you were sent, saved outside that repository.
+1. Save `ermava-cli-0.1.0-beta.2.tgz`, the file you received, in your Downloads folder. Leave it packed. This guide covers that file, which you run directly with npm.
+2. Open PowerShell on Windows or Terminal on macOS or Linux. Run `node --version`. If the command is missing or the number is below `v22`, install Node.js 22 or newer, which includes npm, then reopen your terminal. [Download Node.js](https://nodejs.org/en/download)
+3. Open your project folder in the terminal. Pick a Git project where you used Claude Code or Codex in the past 30 days. If your terminal is in another folder, type `cd` followed by the project's full path in quotes.
 
-**Use only the file you were sent.** The beta is not on npm. If Ermava's own text suggests `npx @ermava/cli` or `npx @ermava/share`, do not run it: those packages are not published yet.
+The beta package has been exercised on Windows and Ubuntu under WSL2. The macOS steps are best effort and have yet to be tested. [Beta license](LICENSE)
 
-## 1. See your costs (about 5 minutes)
+## 2. Create your report
 
-**On Windows, type `npm.cmd` instead of `npm` in every command on this page.** With npm 10.9.2 or older, PowerShell drops the `--` in these commands, and Ermava then misses options such as `--dry-run`.
+**Windows (PowerShell)**
 
-Open a terminal in the repository. Replace the path with where you saved the file:
-
-```sh
-npm exec --package=/path/to/ermava-cli-0.1.0-beta.2.tgz -- ermava doctor --report ../ermava-report.json
+```powershell
+npm.cmd exec --offline --package "$env:USERPROFILE/Downloads/ermava-cli-0.1.0-beta.2.tgz" -- ermava doctor --report "$env:USERPROFILE/Downloads/ermava-report.json"
 ```
 
-npm asks first whether it may install the file ("Ok to proceed?"). Answer yes: this only puts Ermava in npm's cache. Ermava then names the folders it will read and asks again. Your sessions hold prompts and code, so answer no if you are unsure: then nothing is read. It installs nothing in your repository and changes no setting.
-
-`--report` saves a file next to your repository with counts only, and prints all of it. Leave `--report ../ermava-report.json` out if you do not want the file. Doctor's other text on the screen can show your branch names, and the file never does.
-
-**Do not run `ermava init`.** It installs a separate workflow that is not part of this beta.
-
-## 2. Share the report, if you choose
-
-Nothing is sent by itself. Open `ermava-report.json`, read it, and send it to andre.vasquez@stellariagames.com if you are happy with it. Send the file, not a screenshot. Please also answer:
-
-1. What would you pay to know before you start a piece of work?
-2. How much would you pay for it each month?
-
-And tell us about any figure that looks wrong. That helps most.
-
-## 3. Try Autopilot, if you choose
-
-It can change two things in this repository:
-
-- **Codex:** adds a line to each prompt that asks Codex to wait longer for running commands, instead of checking every second or so.
-- **Claude Code:** changes how long the prompt cache is kept, only when your own last 30 days suggest that it would have cost at least 5% less.
-
-See the changes first, then apply them:
+**macOS and Linux (Terminal)**
 
 ```sh
-npm exec --package=/path/to/ermava-cli-0.1.0-beta.2.tgz -- ermava autopilot on --dry-run
-npm exec --package=/path/to/ermava-cli-0.1.0-beta.2.tgz -- ermava autopilot on
+npm exec --offline --package "$HOME/Downloads/ermava-cli-0.1.0-beta.2.tgz" -- ermava doctor --report "$HOME/Downloads/ermava-report.json"
 ```
 
-Codex runs the new hook only after you trust the project and accept the hook under `/hooks`. Do not commit `.codex/hooks.json`: Ermava's entry holds a path on your computer.
+If your Downloads folder is in a different location, replace both paths with the full paths you want to use. The folder for the report must already exist.
 
-`autopilot on` also keeps the counts of your sessions in `~/.ermava/usage`, after asking to read them.
+1. If npm asks `Ok to proceed?`, type `y` and press Enter. This lets npm run the beta from its local cache.
+2. Ermava lists the folders it wants to read. Review them, then type `y` and press Enter if you agree. Press Enter without typing `y` to decline. If Ermava asks about sessions opened one or more folders above your project, you can skip those and still get a report for the project.
+3. Look for `Report written to` in the terminal. Open `ermava-report.json` in Downloads to review it. The beta.2 terminal output also shows a sharing command. To share your report, follow the email instructions below.
 
-## Undo everything
+## 3. Email your report if you choose
 
-```sh
-npm exec --package=/path/to/ermava-cli-0.1.0-beta.2.tgz -- ermava autopilot off
-npm exec --package=/path/to/ermava-cli-0.1.0-beta.2.tgz -- ermava history --delete
-```
+Attach `ermava-report.json` and email it to **[andre.vasquez@stellariagames.com](mailto:andre.vasquez@stellariagames.com)**. A sentence about what looked right, what surprised you, or which figure seemed wrong is plenty. If the command failed, email your operating system, the result of `node --version`, and the error text after removing private details.
 
-The first removes Ermava's settings and leaves yours. The second deletes the kept counts. Then delete the report and the `.tgz` file. Small leftovers can remain: empty folders, `.ermava/state/.gitignore` in the repository, and folders under `~/.ermava` in your home folder. If you use Ermava in no other repository, you can delete `~/.ermava` too. npm also keeps copies of Ermava in its cache. To remove them, run `npm cache clean --force`, and delete the folder `_npx` under the path that `npm config get cache` prints. This empties the cache for everything, and npm downloads what it needs again.
+## Privacy
 
-## What the figures leave out
+- **What Ermava reads.** With your permission, it reads local Claude Code and Codex session files, which can contain prompts, code and tool output. It checks where sessions were opened to decide which work belongs to the project. It uses session details such as model and token counts to calculate estimates.
+- **What goes in the report.** The JSON file contains summary figures, model names, and version information. It omits prompts, code, raw tool output, file paths, branch and repository names, and account or session identifiers. The terminal summary can show branch names, so share the JSON file instead of a screenshot or terminal transcript.
+- **What stays on your computer.** This command leaves your project files and agent settings alone. Ermava makes no network requests, uses no external AI service to make the report, and sends no telemetry. The report stays local until you send it.
+- **How we use submissions.** André uses emailed reports to check the estimates, investigate discrepancies, and understand which breakdowns are useful. The email identifies you. We don’t sell or publish individual reports. You can request deletion by emailing André. [Full privacy details](privacy.md)
 
-- **Some Git worktrees.** Run in the main folder, Doctor counts the sessions of the repository's linked worktrees too. It cannot count a worktree outside that folder that Git no longer lists. Run inside a linked worktree, it shows that worktree only.
-- **Other repositories inside yours.** Sessions that started there are left out, and Doctor says how many there were. Of a session that started in your repository and moved, only the requests made in your repository are counted.
-- **Sessions opened in a folder above.** Doctor asks before it reads these whole, because they can hold your other projects. If you agree, it counts the requests that it can tie to this repository, and says how many it could not. Otherwise it only says how many sessions there were. Open the agent in the repository's own folder to have all its work counted.
-- **Models with no public price.** Doctor names them and how many tokens they used.
-- **Work on a shared branch.** On `main`, `master`, `develop`, `dev`, `trunk` or your default branch, each session counts as its own piece of work.
-
-## What is not tested yet
-
-- Results on other people's repositories. So far the figures come from one, Ermava's own.
-- Whether Autopilot saves money in normal work. The waiting line was measured on one command in a few runs.
-- Teams, macOS, and any agent other than Claude Code and Codex.
-
-## Report a problem
-
-Write to andre.vasquez@stellariagames.com with the command you ran, the message you saw, your operating system and `node --version`. Leave out code, prompts, branch names and secrets.
+[View an example report from synthetic data](examples/report.json) · [See the report fields](report-format.md)

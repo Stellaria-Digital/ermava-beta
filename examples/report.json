@@ -1,17 +1,10 @@
 {
   "format": "ermava.report/v0",
   "setup": {
-    "ermava": "0.1.0",
-    "system": "linux",
+    "ermava": "0.1.0-beta.2",
+    "system": "windows",
     "node": 24,
     "agents": [
-      {
-        "agent": "claude-code",
-        "versions": [
-          "2.1.345",
-          "2.1.346"
-        ]
-      },
       {
         "agent": "codex",
         "versions": [
@@ -20,39 +13,26 @@
       }
     ],
     "models": [
-      "claude-opus-5-6",
-      "gpt-6.2-sol"
+      "gpt-5.5"
     ],
-    "written": "2026-12-24"
+    "written": "2026-12-30"
   },
   "cost": {
     "days": 30,
     "sessions": {
-      "read": 42,
-      "skipped": 1,
-      "incomplete": 2
+      "read": 1,
+      "skipped": 0,
+      "incomplete": 0
     },
     "currency": "USD",
-    "total": 180.25,
+    "total": 0.07,
     "priceDate": "2026-12-23",
-    "unpricedShare": 0.0125,
+    "unpricedShare": 0,
     "efforts": [
       {
-        "model": "claude-opus-5-6",
+        "model": "gpt-5.5",
         "effort": "high",
-        "amount": 121.4,
-        "count": 640
-      },
-      {
-        "model": "gpt-6.2-sol",
-        "effort": "medium",
-        "amount": 50.35,
-        "count": 410
-      },
-      {
-        "model": "claude-opus-5-6",
-        "effort": null,
-        "amount": 8.5,
+        "amount": 0.07,
         "count": 0
       }
     ]
@@ -61,13 +41,13 @@
     "causes": [
       {
         "cause": "cache-rebuild",
-        "amount": 9.4,
-        "count": 12
+        "amount": 0,
+        "count": 0
       },
       {
         "cause": "model-change",
-        "amount": 3.2,
-        "count": 5
+        "amount": 0,
+        "count": 0
       },
       {
         "cause": "effort-change",
@@ -76,8 +56,8 @@
       },
       {
         "cause": "oversized-output",
-        "amount": 2.3,
-        "count": 31
+        "amount": 0,
+        "count": 0
       },
       {
         "cause": "duplicate-instructions",
@@ -86,64 +66,64 @@
       },
       {
         "cause": "repeated-content",
-        "amount": 0.4,
-        "count": 7
+        "amount": 0,
+        "count": 0
       },
       {
         "cause": "repeated-wait",
-        "amount": 6.15,
-        "count": 88
+        "amount": 0,
+        "count": 0
       }
     ],
     "largeResults": {
       "files": {
-        "amount": 14.2,
-        "count": 96
+        "amount": 0,
+        "count": 0
       },
       "other": {
-        "amount": 11.05,
-        "count": 61
+        "amount": 0,
+        "count": 0
       }
     },
     "longConversations": [
       {
         "size": 100000,
-        "amount": 38.1,
-        "count": 9
+        "amount": 0,
+        "count": 0
       },
       {
         "size": 200000,
-        "amount": 21.75,
-        "count": 4
+        "amount": 0,
+        "count": 0
       },
       {
         "size": 300000,
-        "amount": 8.6,
-        "count": 2
+        "amount": 0,
+        "count": 0
       }
     ],
-    "startInput": 24.9,
-    "workflow": 1.2
+    "startInput": 0,
+    "workflow": 0
   },
   "work": {
     "items": {
-      "count": 14,
-      "median": 8.2,
-      "p90": 31.5
-    },
-    "finished": {
-      "count": 8,
+      "count": 1,
       "median": null,
       "p90": null
     },
-    "reworkShare": 0.12,
+    "finished": {
+      "count": 0,
+      "median": null,
+      "p90": null
+    },
+    "reworkShare": null,
     "scored": 0,
     "hitRate": null,
     "rangeWidth": null
   },
   "fixes": {
-    "waitingLine": true,
-    "cacheLifetime": "1h",
+    "waitingLine": false,
+    "cacheLifetime": null,
     "hookFailures": 0
   }
 }

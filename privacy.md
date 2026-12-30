@@ -1,42 +1,29 @@
-# Ermava beta: privacy
+# Ermava beta privacy
 
-**Ermava sends nothing.** The command has no network code. Your package manager, npm, may contact its own registry when it starts the command.
+This page covers the report-collection beta (`0.1.0-beta.2`) and the `doctor --report` command in the [tester guide](README.md). Ermava makes no network requests, calls no external AI service, and sends no telemetry. The guide runs npm with `--offline` to use the beta file you already have.
 
-## What it reads
+## What Ermava reads
 
-`ermava doctor` and `ermava autopilot` read the session files of Claude Code and Codex for the repository you are in and its linked Git worktrees, which can be in other folders. Those files hold your prompts, code and tool output. Ermava asks before it reads them, and the question names the worktrees, up to 20 of them, and says how many there are. Codex keeps the sessions of all repositories together, so the start of each file is read to find the right ones. The start of Claude Code sessions opened in a folder above the repository is read too, only to count them. A second question, or `--above`, lets Ermava read those sessions whole. They can hold your other projects. Ermava then uses the agent's folder and the files and folders that each request names to find the ones for this repository, and shows, keeps and reports nothing of the others. If a session of your repository also ran in another folder, its file is read whole, but of that other part only the folder, order, identifiers and token counts are used, and none of it is shown, kept or reported.
+Ermava asks for permission before it reads the local session files saved by Claude Code and Codex. Those files can contain prompts, code, and tool output. Ermava uses details such as token counts, models, effort levels, and working folders to calculate costs. It also checks session content locally for patterns such as repeated content and large tool results.
 
-With `--yes` you agree in advance and it does not ask.
+- In the main project folder, the report can include linked Git worktrees, including ones in other folders. In a linked worktree, the report covers that worktree. The permission prompt shows up to 20 worktree paths and tells you how many there are.
+- Codex keeps sessions for all projects together. Ermava reads the start of each file to find sessions for this project. It also reads the start of Claude Code sessions opened in a folder above the project to count those sessions.
+- If there are sessions opened above your project, Ermava may ask separately to read them in full. Those files can include other projects. You can decline this read and still get your report. If you agree, Ermava counts the requests it can associate with this project.
+- A session that moves between projects can be read in full. Ermava uses information such as working folders and request order to separate the work, and includes only the requests attributed to this project in the cost figures.
 
-## What it keeps on your computer
+## What the report contains
 
-| What | When | Where |
-|---|---|---|
-| Report with counts only | Only with `--report` | The file you name |
-| Counts for each model request, with its time, agent and version, model, effort level, branch name and hashed identifiers, and whether the session was complete, whether the request followed a prompt, and whether a check it reported passed. No prompt, code, path or tool output | With `autopilot on` or `autopilot status` once you agree to the read, or `doctor --keep` | `~/.ermava/usage` |
-| An index of the repositories with kept counts. It holds a hash of each repository's path, not the path | Together with the counts | `~/.ermava/usage/index.json` |
-| Autopilot's settings and hook | Only with `autopilot on` | The repository and `~/.ermava/autopilot` |
+The command in the guide creates a JSON file at the path you specify and leaves your project and agent settings alone. The file contains counts, estimated costs, and other summary figures. It also includes the report date, operating system family, Node.js major version, Ermava and agent versions, priced model names, and the state of any Ermava cost settings it can read. [Report fields and example](report-format.md)
 
-`ermava history --delete` deletes the kept counts of the repository you are in. Branch names stay on your computer: a report never holds them.
+The JSON omits prompts, source code, raw tool output, file names and paths, branch and repository names, and session or account identifiers. The separate text summary in your terminal can show branch names. If you choose to share, open the saved JSON first and send only the file and any feedback you want to add.
 
-## What is in a report
+## If you email a report
 
-Versions of Ermava, Node.js and your agents, your operating system family, model names, the day the report was written, how many days it covers, session counts, costs, what each model cost at each effort level, the amount for each cause, what large tool results cost, how much finished work cost and how predictable it was, and which Ermava settings are on. The [format](report-format.md) lists every field.
+- **Who receives it.** You send the file yourself to André Vasquez at [andre.vasquez@stellariagames.com](mailto:andre.vasquez@stellariagames.com). Your email identifies you to us.
+- **How we use it.** For this beta, we review reports and accompanying feedback to check how well the estimates work across projects, investigate figures that look wrong, and see which parts of the report testers find useful.
+- **What we keep private.** We don’t sell reports, publish individual submissions, or identify senders publicly.
+- **How long we keep it.** We keep submitted reports and their emails for up to 12 months. To have yours deleted sooner, email André and ask us to delete both the report and the message it came in.
 
-It does not hold prompts, code, tool output, file names, paths, branch or repository names, session identifiers, or anything that names you or your account.
+If your project belongs to an employer or client, share the report only if you’re allowed to share its usage and cost figures.
 
-## If you send us a report
-
-You decide, and you send it yourself.
-
-- **We will know it is yours.** The report names no one, but the message you send it in does.
-- **What we use it for:** deciding what to build, published totals that name no one, and starting figures for people with little history of their own.
-- **What we do not do:** sell it, or publish it with your name or your company's.
-- **How long we keep it:** up to 12 months.
-- **To have it deleted:** write to andre.vasquez@stellariagames.com. We delete the report and the message it came in. Totals already published stay.
-
-If your company has rules about sharing cost figures, check them before you send a report.
-
-## Who we are
-
-Stellaria Games LLC, Texas, United States, andre.vasquez@stellariagames.com. Last changed: 2026-12-29.
+Stellaria Games LLC, Texas, United States. Last updated December 30, 2026.
