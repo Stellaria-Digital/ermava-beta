@@ -1,39 +1,125 @@
 {
-  "format": "ermava.report/v0",
+  "format": "ermava.report/v0.2",
   "setup": {
-    "ermava": "0.1.0-beta.2",
-    "system": "windows",
-    "node": 24,
+    "ermava": "0.1.0-beta.3",
+    "system": "linux",
+    "node": 22,
     "agents": [
+      {
+        "agent": "claude-code",
+        "versions": [
+          "2.1.346"
+        ]
+      },
       {
         "agent": "codex",
         "versions": [
-          "0.180.0"
+          "0.180.0-alpha.5"
         ]
       }
     ],
     "models": [
-      "gpt-5.5"
+      "claude-opus-5-5",
+      "gpt-6.2-sol"
     ],
-    "written": "2026-12-30"
+    "written": "2027-01-02"
   },
   "cost": {
     "days": 30,
     "sessions": {
-      "read": 1,
+      "read": 2,
       "skipped": 0,
-      "incomplete": 0
+      "incomplete": 1
     },
     "currency": "USD",
-    "total": 0.07,
+    "total": 2.16,
+    "unchecked": 0,
+    "agents": [
+      {
+        "agent": "claude-code",
+        "total": 2.04,
+        "unchecked": 0,
+        "causes": [
+          {
+            "cause": "cache-rebuild",
+            "amount": 1.44
+          },
+          {
+            "cause": "model-change",
+            "amount": 0
+          },
+          {
+            "cause": "effort-change",
+            "amount": 0
+          },
+          {
+            "cause": "oversized-output",
+            "amount": 0
+          },
+          {
+            "cause": "duplicate-instructions",
+            "amount": 0
+          },
+          {
+            "cause": "repeated-content",
+            "amount": 0
+          },
+          {
+            "cause": "repeated-wait",
+            "amount": 0
+          }
+        ]
+      },
+      {
+        "agent": "codex",
+        "total": 0.12,
+        "unchecked": 0,
+        "causes": [
+          {
+            "cause": "cache-rebuild",
+            "amount": 0
+          },
+          {
+            "cause": "model-change",
+            "amount": 0
+          },
+          {
+            "cause": "effort-change",
+            "amount": 0
+          },
+          {
+            "cause": "oversized-output",
+            "amount": 0
+          },
+          {
+            "cause": "duplicate-instructions",
+            "amount": 0
+          },
+          {
+            "cause": "repeated-content",
+            "amount": 0
+          },
+          {
+            "cause": "repeated-wait",
+            "amount": 0.09
+          }
+        ]
+      }
+    ],
     "priceDate": "2026-12-23",
     "unpricedShare": 0,
     "efforts": [
       {
-        "model": "gpt-5.5",
+        "model": "claude-opus-5-5",
         "effort": "high",
-        "amount": 0.07,
-        "count": 0
+        "amount": 2.04,
+        "count": 4
+      },
+      {
+        "model": "gpt-6.2-sol",
+        "effort": null,
+        "amount": 0.12,
+        "count": 4
       }
     ]
   },
@@ -41,8 +127,8 @@
     "causes": [
       {
         "cause": "cache-rebuild",
-        "amount": 0,
-        "count": 0
+        "amount": 1.44,
+        "count": 3
       },
       {
         "cause": "model-change",
@@ -71,8 +157,8 @@
       },
       {
         "cause": "repeated-wait",
-        "amount": 0,
-        "count": 0
+        "amount": 0.09,
+        "count": 3
       }
     ],
     "largeResults": {
@@ -102,12 +188,16 @@
         "count": 0
       }
     ],
-    "startInput": 0,
+    "cacheLifetimes": {
+      "5m": 2.04,
+      "1h": 0.9
+    },
+    "startInput": 2.12,
     "workflow": 0
   },
   "work": {
     "items": {
-      "count": 1,
+      "count": 2,
       "median": null,
       "p90": null
     },
@@ -122,8 +212,11 @@
     "rangeWidth": null
   },
   "fixes": {
-    "waitingLine": false,
-    "cacheLifetime": null,
-    "hookFailures": 0
+    "waitingLine": true,
+    "waitingLineSince": "2027-01-02",
+    "hookRan": false,
+    "hookFailures": 0,
+    "cacheLifetime": "1h",
+    "cacheLifetimeSince": "2027-01-02"
   }
 }

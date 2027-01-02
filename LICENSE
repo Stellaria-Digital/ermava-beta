@@ -37,9 +37,10 @@ license. If you do not accept it, do not use Ermava.
    cannot take away.
 
 5. THIRD-PARTY PARTS
-   Ermava includes open-source libraries. They stay under their own licenses,
-   listed in THIRD_PARTY_NOTICES.md, and nothing here limits your rights under
-   those licenses.
+   This package contains no third-party code. If a version of Ermava includes
+   any, those parts stay under their own licenses, listed in
+   THIRD_PARTY_NOTICES.md, and nothing here limits your rights under those
+   licenses.
 
 6. BETA
    This is test software. It can have errors, change, or stop being offered at
