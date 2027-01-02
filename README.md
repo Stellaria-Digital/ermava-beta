@@ -22,7 +22,7 @@ Ermava is made by Stellaria Games LLC. It is independent of Anthropic and OpenAI
 
 If you saved the file somewhere else, replace `$HOME/Downloads` with that folder.
 
-## 1. See your costs (about 5 minutes)
+## 1. See your costs (about 5 minutes in the terminal)
 
 ```sh
 npm exec --offline --package "$HOME/Downloads/ermava-cli-0.1.0-beta.3.tgz" -- ermava doctor
