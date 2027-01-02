@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "ermava:report/v0",
-  "title": "Ermava counts-only report v0",
+  "$id": "ermava:report/v0.2",
+  "title": "Ermava counts-only report v0.2",
   "type": "object",
   "required": [
     "format",
@@ -14,7 +14,7 @@
   "additionalProperties": false,
   "properties": {
     "format": {
-      "const": "ermava.report/v0"
+      "const": "ermava.report/v0.2"
     },
     "setup": {
       "type": "object",
@@ -97,6 +97,8 @@
         "sessions",
         "currency",
         "total",
+        "unchecked",
+        "agents",
         "priceDate",
         "unpricedShare",
         "efforts"
@@ -137,6 +139,69 @@
         "total": {
           "type": "number",
           "minimum": 0
+        },
+        "unchecked": {
+          "type": "number",
+          "minimum": 0
+        },
+        "agents": {
+          "type": "array",
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "required": [
+              "agent",
+              "total",
+              "unchecked",
+              "causes"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "agent": {
+                "enum": [
+                  "claude-code",
+                  "codex"
+                ]
+              },
+              "total": {
+                "type": "number",
+                "minimum": 0
+              },
+              "unchecked": {
+                "type": "number",
+                "minimum": 0
+              },
+              "causes": {
+                "type": "array",
+                "maxItems": 7,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "cause",
+                    "amount"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "cause": {
+                      "enum": [
+                        "cache-rebuild",
+                        "model-change",
+                        "effort-change",
+                        "oversized-output",
+                        "duplicate-instructions",
+                        "repeated-content",
+                        "repeated-wait"
+                      ]
+                    },
+                    "amount": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
         },
         "priceDate": {
           "type": "string",
@@ -200,6 +265,7 @@
         "causes",
         "largeResults",
         "longConversations",
+        "cacheLifetimes",
         "startInput",
         "workflow"
       ],
@@ -311,6 +377,31 @@
               }
             }
           }
+        },
+        "cacheLifetimes": {
+          "anyOf": [
+            {
+              "type": "object",
+              "required": [
+                "5m",
+                "1h"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "5m": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "1h": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "startInput": {
           "type": "number",
@@ -427,13 +518,33 @@
           "type": "object",
           "required": [
             "waitingLine",
+            "waitingLineSince",
+            "hookRan",
+            "hookFailures",
             "cacheLifetime",
-            "hookFailures"
+            "cacheLifetimeSince"
           ],
           "additionalProperties": false,
           "properties": {
             "waitingLine": {
               "type": "boolean"
+            },
+            "waitingLineSince": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "hookRan": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "hookFailures": {
+              "type": "integer",
+              "minimum": 0
             },
             "cacheLifetime": {
               "enum": [
@@ -442,9 +553,12 @@
                 null
               ]
             },
-            "hookFailures": {
-              "type": "integer",
-              "minimum": 0
+            "cacheLifetimeSince": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
             }
           }
         },
